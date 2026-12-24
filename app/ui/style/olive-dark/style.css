@@ -1,92 +1,29 @@
-/* Night Mode Frutiger Aero - Olive 0.2 */
-QMainWindow, QDialog {
-  background: qlineargradient(x1:0,y1:0,x2:1,y2:1, stop:0 #07131f, stop:0.6 #0b2236, stop:1 #0a2e33);
-}
-QMainWindow::separator { background: #07131f; width: 4px; height: 4px; }
-QMainWindow::separator:hover, QSplitter::handle:hover { background: #3fe0ff; }
+/***
 
-QDockWidget { color: #eaf8ff; }
-QDockWidget::title {
-  padding: 5px; border: 1px solid #2b6f8c;
-  border-top-left-radius: 8px; border-top-right-radius: 8px;
-  background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #3a7f9e, stop:0.49 #1b5070, stop:0.5 #0e2a3f, stop:1 #12405a);
-}
+  Olive - Non-Linear Video Editor
+  Copyright (C) 2023 Olive Studios LLC
 
-QMenuBar, QToolBar, QStatusBar {
-  background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #174460, stop:1 #0a1d2e);
-  border: none;
-}
-QMenuBar::item { padding: 4px 9px; background: transparent; border-radius: 6px; }
-QMenuBar::item:selected { background: #1686a8; }
-QMenu { background: #0e2a3f; border: 1px solid #3fe0ff; padding: 4px; }
-QMenu::item { padding: 5px 28px; border-radius: 6px; }
-QMenu::item:selected { background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #54c6e3, stop:0.49 #2397b8, stop:0.5 #137493, stop:1 #1a93a8); }
-QMenu::separator { height: 1px; background: #2b6f8c; margin: 4px 8px; }
+  This program is free software: you can redistribute it and/or modify
+  it under the terms of the GNU General Public License as published by
+  the Free Software Foundation, either version 3 of the License, or
+  (at your option) any later version.
 
-QPushButton, QToolButton {
-  color: #eaf8ff; padding: 4px 10px;
-  border: 1px solid #3284a3; border-radius: 9px;
-  background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #4c93b0, stop:0.49 #20607f, stop:0.5 #103a55, stop:1 #17566e);
-}
-QToolButton { padding: 3px; }
-QPushButton:hover, QToolButton:hover { border: 1px solid #3fe0ff; }
-QPushButton:pressed, QToolButton:pressed { background: #0a2537; }
-QPushButton:checked, QToolButton:checked {
-  color: #04231a; border: 1px solid #c4ffd2;
-  background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #d5ffe0, stop:0.49 #8dffa8, stop:0.5 #4fdc85, stop:1 #7dff9a);
-}
-QPushButton:disabled, QToolButton:disabled { color: #5f7d91; border-color: #1d465c; background: #0d2437; }
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
 
-QLineEdit, QTextEdit, QPlainTextEdit, QSpinBox, QDoubleSpinBox, QComboBox {
-  background: #07131f; border: 1px solid #245a75; border-radius: 7px;
-  padding: 3px 6px; selection-background-color: #1686a8;
-}
-QLineEdit:hover, QComboBox:hover, QLineEdit:focus, QTextEdit:focus,
-QPlainTextEdit:focus, QSpinBox:focus, QDoubleSpinBox:focus { border: 1px solid #3fe0ff; }
-QComboBox QAbstractItemView { background: #0e2a3f; border: 1px solid #3fe0ff; }
+  You should have received a copy of the GNU General Public License
+  along with this program.  If not, see <http://www.gnu.org/licenses/>.
 
-QTabWidget::pane { border: 1px solid #2b6f8c; border-radius: 6px; }
-QTabBar { font-size: 9pt; }
-QTabBar::tab {
-  padding: 5px 12px; margin-right: 2px; border: 1px solid #245a75;
-  border-top-left-radius: 9px; border-top-right-radius: 9px; background: #0d2a40;
-}
-QTabBar::tab:hover { border-color: #3fe0ff; }
-QTabBar::tab:selected {
-  color: #04202b;
-  background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #d9f9ff, stop:0.49 #85ecff, stop:0.5 #3fc9ea, stop:1 #3fe0ff);
+***/
+
+/* Hack that forces checked QPushButtons to use dark color */
+QPushButton:checked {
+  background: #191919;
 }
 
-QTreeView, QListView, QTableView {
-  background: #07131f; alternate-background-color: #0a1c2c;
-  border: 1px solid #1d4f69; border-radius: 6px;
+/* Make tab bar a little less chunky */
+QTabBar {
+  font-size: 9pt;
 }
-QTreeView::item:selected, QListView::item:selected, QTableView::item:selected { background: #1686a8; color: #ffffff; }
-QHeaderView::section {
-  padding: 4px; border: none; border-right: 1px solid #245a75;
-  background: qlineargradient(x1:0,y1:0,x2:0,y2:1, stop:0 #2d6885, stop:1 #0e2a3f);
-}
-
-QScrollBar { background: #07131f; }
-QScrollBar:vertical { width: 12px; }
-QScrollBar:horizontal { height: 12px; }
-QScrollBar::handle {
-  border-radius: 5px; border: 1px solid #5ccfe8;
-  background: #1b6f8c; min-width: 24px; min-height: 24px;
-}
-QScrollBar::handle:hover { background: #2aa5c4; }
-QScrollBar::add-line, QScrollBar::sub-line { width: 0; height: 0; }
-QScrollBar::add-page, QScrollBar::sub-page { background: none; }
-
-QSlider::groove:horizontal { height: 6px; border-radius: 3px; background: #07131f; border: 1px solid #245a75; }
-QSlider::sub-page:horizontal { border-radius: 3px; background: #3fe0ff; }
-QSlider::handle:horizontal {
-  width: 14px; margin: -5px 0; border-radius: 7px; border: 1px solid #bff5ff;
-  background: qradialgradient(cx:0.35,cy:0.3,radius:0.8,fx:0.35,fy:0.3, stop:0 #ffffff, stop:0.35 #7eeaff, stop:1 #107595);
-}
-
-QProgressBar { background: #07131f; border: 1px solid #245a75; border-radius: 7px; text-align: center; }
-QProgressBar::chunk { border-radius: 6px; background: #2bbf78; }
-QGroupBox { border: 1px solid #245a75; border-radius: 8px; margin-top: 10px; padding-top: 8px; }
-QGroupBox::title { subcontrol-origin: margin; left: 10px; color: #3fe0ff; }
-QToolTip { background: #0e2a3f; color: #eaf8ff; border: 1px solid #3fe0ff; padding: 4px; }
