@@ -227,6 +227,7 @@ endif()
 
 if (WIN32)
   list(APPEND OLIVE_DEFINITIONS "-DUNICODE -D_UNICODE")
+  list(APPEND OLIVE_LIBRARIES sapi ole32)
 elseif (APPLE)
   list(APPEND OLIVE_LIBRARIES "-framework IOKit")
 elseif(UNIX)

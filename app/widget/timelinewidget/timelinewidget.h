@@ -78,6 +78,8 @@ public:
 
   void OverwriteFootageAtPlayhead(const QVector<ViewerOutput *> &footage);
 
+  void PlaceAudioOnFreeTrack(ViewerOutput *footage);
+
   void ToggleLinksOnSelected();
 
   void AddDefaultTransitionsToSelected();

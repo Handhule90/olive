@@ -593,6 +593,27 @@ void TimelineWidget::OverwriteFootageAtPlayhead(const QVector<ViewerOutput *> &f
   Core::instance()->undo_stack()->push(command, tr("Overwrote Footage At Playhead"));
 }
 
+void TimelineWidget::PlaceAudioOnFreeTrack(ViewerOutput *footage)
+{
+  if (!sequence()) {
+    return;
+  }
+
+  const rational start = sequence()->GetPlayhead();
+  const TimeRange range(start, start + footage->GetLength());
+  const QVector<Track*> &tracks = sequence()->track_list(Track::kAudio)->GetTracks();
+
+  // First unlocked track with room, otherwise one past the end (a new track)
+  int index = 0;
+  while (index < tracks.size() && (tracks.at(index)->IsLocked() || !tracks.at(index)->IsRangeFree(range))) {
+    index++;
+  }
+
+  MultiUndoCommand *command = new MultiUndoCommand();
+  import_tool_->PlaceAt({footage}, start, false, command, index, false);
+  Core::instance()->undo_stack()->push(command, tr("Add Speech"));
+}
+
 void TimelineWidget::ToggleLinksOnSelected()
 {
   QVector<Node*> blocks;

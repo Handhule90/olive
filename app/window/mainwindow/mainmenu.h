@@ -77,6 +77,10 @@ private slots:
    */
   void ViewMenuAboutToShow();
 
+#ifdef Q_OS_WIN
+  void TTSTriggered();
+#endif
+
   /**
    * @brief Slot triggered just before the Tools menu shows
    */
@@ -281,6 +285,9 @@ private:
   QAction* tools_record_item_;
   QAction* tools_snapping_item_;
   QAction* tools_preferences_item_;
+#ifdef Q_OS_WIN
+  QAction* tools_tts_item_;
+#endif
   Menu *tools_add_item_menu_;
 
 #ifndef NDEBUG

@@ -36,6 +36,9 @@ add_subdirectory(sequence)
 add_subdirectory(speedduration)
 add_subdirectory(task)
 add_subdirectory(text)
+if(WIN32)
+  add_subdirectory(tts)
+endif()
 
 set(OLIVE_SOURCES
   ${OLIVE_SOURCES}

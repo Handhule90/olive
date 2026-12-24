@@ -37,6 +37,10 @@
 #include "widget/menu/menushared.h"
 #include "mainwindow.h"
 
+#ifdef Q_OS_WIN
+#include "dialog/tts/ttsdialog.h"
+#endif
+
 namespace olive {
 
 MainMenu::MainMenu(MainWindow *parent) :
@@ -279,6 +283,11 @@ MainMenu::MainMenu(MainWindow *parent) :
 
   tools_menu_->addSeparator();
 
+#ifdef Q_OS_WIN
+  tools_tts_item_ = tools_menu_->AddItem("tts", this, &MainMenu::TTSTriggered);
+  tools_menu_->addSeparator();
+#endif
+
   tools_preferences_item_ = tools_menu_->AddItem("prefs", Core::instance(), &Core::DialogPreferencesShow, tr("Ctrl+,"));
 
 #ifndef NDEBUG
@@ -309,6 +318,14 @@ void MainMenu::changeEvent(QEvent *e)
   }
   QMenuBar::changeEvent(e);
 }
+
+#ifdef Q_OS_WIN
+void MainMenu::TTSTriggered()
+{
+  TTSDialog dialog(parentWidget());
+  dialog.exec();
+}
+#endif
 
 void MainMenu::ToolItemTriggered()
 {
@@ -779,6 +796,9 @@ void MainMenu::Retranslate()
   tools_record_item_->setText(tr("Record Tool"));
   tools_snapping_item_->setText(tr("Enable Snapping"));
   tools_preferences_item_->setText(tr("Preferences"));
+#ifdef Q_OS_WIN
+  tools_tts_item_->setText(tr("Text to Speech..."));
+#endif
   tools_add_item_menu_->setTitle(tr("Add Tool Item"));
 #ifndef NDEBUG
   tools_magic_item_->setText("Magic");
